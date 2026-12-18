@@ -1,61 +1,47 @@
-# PayCore – Lohnverrechnung Wien 2026
+# PayCore · A1 Projektplanung und Entwurf
 
-**Projektplanung und Systementwurf für A1 im Schuljahr 2026/27**
+**18. Dezember 2026** · Lohnverrechnung Wien 2026 · Betriebsinformatik 2026/27
 
-[GitHub-Repository PayCore](https://github.com/lol5675679/PayCore)
+[**Projektplan öffnen (PDF, 30 Seiten)**](doc/PayCore_Projektplan_A1.pdf) · [Word-Fassung](doc/PayCore_Projektplan_A1.docx) · [Referenztests und Messwerte](tests/REFERENZTESTS.md) · [Änderungsnachweis](CHANGELOG.md)
 
-[Projektplan als PDF](doc/PayCore_Projektplan_A1.pdf) · [Bearbeitbare Word-Version](doc/PayCore_Projektplan_A1.docx) · [Projektplan direkt lesen](doc/Projektplan.md)
+Wie bleibt ein Juni-Beleg korrekt, wenn sich im Juli Adresse und Bezug ändern? Der Projektplan verfolgt diese Frage von der Personenverwaltung über die Vertragsauswahl und die Abrechnung bis zum archivierten Beleg. Die vier Bereiche arbeiten am selben Beispiel mit fiktiven Daten.
 
-## Was in dieser Fassung vorliegt
+## Stand der ersten Abgabe
 
-Die Desktopvorlage für Wien 2026 läuft lokal. Die ergänzten Python-Tests und die SQL-Probe sind getrennt ausführbar. Für das Zielsystem gibt es einen Entwurf mit PostgreSQL, Python-API und React. Die Webanwendung und die produktive Verbindung der Komponenten folgen ab A2 und A3. Die Beispiele enthalten ausschließlich fiktive Daten.
+| Fach | Nachweis | Stelle im Projektplan |
+|---|---|---|
+| SWP | Auftrag und Abgrenzung, Zuständigkeiten, Zusammenarbeit, 25 Arbeitspakete, Gantt, Meilensteine, Reserve und Risiken | S. 3–11 |
+| SWP und OOP | Architektur, ER-Diagramm, PostgreSQL, Verbindungspool, Monatssichten und Schnittstellenverträge | S. 12–16 |
+| WEB | Drei Rollen mit erlaubten und gesperrten Aktionen, verbindlicher Styleguide und vier Maskenentwürfe | S. 17–19 |
+| OOP je Person | Je zwei Code Smells mit Fundstellen und UML, je zwei begründete GoF-Muster, Klassen-, Sequenz- und Aktivitätsdiagramm sowie fünf User Stories mit Akzeptanzkriterien | S. 20–27 |
+| OOP im Team | Gemeinsames Datenbankproblem, Testauswahl, Coverage und sieben Wiener Referenzfälle | S. 28–30 |
 
-| Fragen zum Stand | Ablage |
-|---|---|
-| Wer übernimmt welche Aufgabe? | [Plan S. 4–9](doc/PayCore_Projektplan_A1.pdf), [25 Arbeitspakete](doc/Arbeitspakete.csv), [Status](doc/STATUS.md) |
-| Welche Funktionen sind abgedeckt? | [20 Stories mit Abnahmekriterien](doc/Abnahme.csv) und [Verträge der Schnittstellen](doc/SCHNITTSTELLEN.md) |
-| Wie sehen Architektur, Rollen und Oberfläche aus? | [Abbildungen](doc/abbildungen/), [Plan S. 15–28](doc/Projektplan.md) |
-| Was wurde geprüft? | [Testprotokoll](doc/TESTS.md), [Referenzwerte](doc/REFERENZEN.md), [zusätzliche Prüfungen](zusatztests/) |
-| Was zeigen wir im Feedback? | [Ablauf und vier Kurzbeiträge](doc/FEEDBACK.md), [Änderungsnachweis](CHANGELOG.md) |
+Zum Plan gehören der [Wochenplan je Person](doc/Wochenplan.csv), die [80 Einzelaufgaben der vier Masken](doc/Maskenschritte.csv), das [Relationenschema mit Prüfregeln](doc/RELATIONEN.md) und die [20 REST- und fünf internen Schnittstellen mit Beispielen](doc/SCHNITTSTELLEN.md).
 
-## Lokaler Start der Vorlage
+## Vier Beiträge zum Feedback am 21. Dezember
 
-Vorgesehen sind Python 3.11 oder 3.12 mit Tk. Die Prüfung dieses Standes erfolgte mit Python 3.12.16. Unter Windows laufen die folgenden Befehle in PowerShell im Projektverzeichnis. Eine grafische Sitzung ist für die Fenster notwendig.
+Für die Vorstellung sind je zwei Minuten und zwei Minuten für Rückfragen vorgesehen. Die Namen bezeichnen die fachliche Zuständigkeit. Pro Person verbindet ein Beispiel die Planung mit einer Prüfung am Ausgangscode.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r Code/requirements.txt coverage==7.18.0
-.\.venv\Scripts\python.exe Code/seed_demo.py --db demo_wien.db
-.\.venv\Scripts\python.exe Code/main.py --db demo_wien.db
-```
+| Bereich | Seiten | Frage für die Vorstellung | Referenztest |
+|---|---|---|---|
+| Vladan Ristic · Personal | 20–21 | Wie bleibt die Juni-Adresse erhalten? Was unterscheidet eine fehlende von einer leeren Kinderliste? | [TP02 und TP04](tests/test_personal.py) |
+| Vitorovic · Verträge | 22–23 | Welcher Vertrag gilt am 1. Juli? Was passiert bei zwei gleichzeitigen Wechseln? | [TV01 und TV03](tests/test_vertrag.py) |
+| Ivan Strainovic · Lohn | 24–25 | Wie erkennt die geplante Monatssicht eine Lücke? Wann ändert ein Cent den SV-Satz? | [TL01 und TL02](tests/test_lohn.py) |
+| Rajkovic · Ausgabe | 26–27 | Wann muss eine Vorschau verschwinden? Wer darf den Juni-Beleg herunterladen? | [TA01 und TA04](tests/test_ausgabe.py) |
 
-Der Seed erzeugt einmalig sieben Personen. Beim nächsten Start nur den letzten Befehl ausführen. Für einen zweiten frischen Datenbestand einen neuen Dateinamen wählen. Unter Linux verweist der Interpreter einer virtuellen Umgebung auf `.venv/bin/python`. Weitere Hinweise stehen in [Code/README.txt](Code/README.txt).
+## Was bereits geprüft ist
 
-**Bedienprobe.** In der Lohnverrechnung genau Mitarbeiter 1 markieren. Juni 2026, 38,5 Wochenstunden, 58 € Pendlerpauschale und 12 € Pendlereuro verwenden. Mit fünf DGA-Wochen erscheinen 1.928,97 € Auszahlung und 3.255,50 € Dienstgeberaufwand. Die Vorlage speichert den Beleg noch nicht.
+Die unveränderte Schülervorlage „Wien 2026“ ist die gemeinsame Testgrundlage. **37 von 37 Referenztests** bestanden einschließlich sechs Fenstertests. Die kombinierte Abdeckung der Anweisungen und Zweige steigt mit den 16 Ergänzungen von 71,04 % auf 73,79 %. Die separaten Fehlerfälle FP01 und FV01 zeigen, dass die Konstruktoren ein ungültiges Geburtsdatum und ein negatives Gehalt zulassen. Die späteren Korrekturen müssen diese Eingaben abweisen.
 
-## Tests aus der Projektwurzel
-
-Für die nachfolgenden Befehle `python` aus der vorbereiteten Umgebung verwenden. Unter Windows kann dafür der vollständige Pfad `.\.venv\Scripts\python.exe` eingesetzt werden.
+Für eine Wiederholung den Ordner `Code/` aus der bereitgestellten Schulvorlage lokal neben `tests/` entpacken. Er wird separat benötigt und vom Git-Upload ausgenommen. Mit Python 3.12 und Tk im Projektordner ausführen.
 
 ```bash
-python zusatztests/lauf.py
-python -m coverage run --source=Code/modules --branch zusatztests/lauf.py
-python -m coverage report -m --precision=2
+python -m pip install -r Code/requirements.txt coverage==7.18.0
+python tests/lauf.py --gui
 ```
 
-Der erste Aufruf umfasst 31 Tests. Der optionale Aufruf `python zusatztests/lauf.py --gui` führt zusätzlich die sechs ursprünglichen Fenstertests mit Desktop aus. Der getrennte Aufruf `python zusatztests/fehlernachweis.py` reproduziert auf der unveränderten Vorlage zwei bekannte Fehler mit Rückgabewert 1. Erst nach den Korrekturen müssen diese beiden Tests bestehen.
+Ohne grafische Sitzung führt `python tests/lauf.py` die 31 Tests ohne Fenster aus. Die Tests legen fiktive Daten selbst an. [Prüfprotokoll und Vorher-Nachher-Vergleich](tests/REFERENZTESTS.md) · [Sollwerte aller sieben Fälle](tests/REFERENZEN.md)
 
-## Entwurf der PostgreSQL-Datenhaltung
+## Was noch offen ist
 
-In einer **neuen, leeren lokalen Testdatenbank** mit PostgreSQL 17 oder kompatibler Version und verfügbarer Erweiterung `btree_gist` ausführen. Der Datenbankbenutzer braucht die Rechte für Datenbank, Schema und Erweiterung.
-
-```bash
-createdb paycore_test
-psql -X -v ON_ERROR_STOP=1 -d paycore_test -f db/schema.sql -f db/pruefdaten.sql
-```
-
-[Das Schema](db/schema.sql) wird einmal eingespielt. [Die Probe](db/pruefdaten.sql) kann dann separat wiederholt werden. Sie setzt ihre Testdaten mit ROLLBACK zurück. Für den SQL-Test sind die Beträge von Fall 1 fest vorgegeben. Die Python-Berechnung wird in diesem Schritt noch nicht aufgerufen. Der Tarifauszug der Probe gilt ausschließlich für diesen Fall.
-
-## Zusammenarbeit und Abgabe
-
-Das lokale [Git-Bundle zum Teststand](doc/Referenzstand.bundle) ermöglicht die Wiederholung der ursprünglichen Prüfungen mit `git clone --branch teststand doc/Referenzstand.bundle PayCore-Vergleich`. Darin hat der unveränderte Ausgangscode den Commit `a152976`, die Zusatztests und der SQL-Entwurf den Stand `39b3954`. Der Abgabe-Tag ist `a1-2026-12-21`. Vor der Einreichung muss der Tag genau auf die geprüfte Fassung mit Repo-Link zeigen. Jede Person prüft und erläutert die eigenen Änderungen, ergänzt ihren tatsächlichen Beitrag im Changelog und arbeitet unter der eigenen Git-Identität. Das Projekt-ZIP entsteht vom Abgabe-Tag. Die Lehrkräfte benötigen Leserechte für den bei Padlet hinterlegten Link.
+Alle 20 User Stories sind geplant. Die vier Masken, die PostgreSQL-Datenbank und die API liegen als Entwürfe vor. Für A1 sind 44 von 48 Personen-UE verplant. Tatsächliche Teamzeiten sind noch offen. Die Termine am 18.12. für den Plan und am 21.12. für Padlet und Feedback sind getrennt berücksichtigt. Als Nächstes prüft jede Person ihre Entwurfsentscheidungen mit dem Team und bespricht die Muster im OOP-Feedback. Der bedienbare React-Entwurf folgt für den Pitch am 14.01.2027, der erste durchgängige Monatslauf für A3.
